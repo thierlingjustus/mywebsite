@@ -11,29 +11,30 @@ Persönliche Website von Justus Thierling. Reines HTML, CSS und JavaScript: kein
 | `assets/fonts/` | Schriften Fraunces und Outfit, selbst gehostet (SIL Open Font License) |
 | `assets/favicon.svg` | Icon im Browser-Tab |
 | `vercel.json` | Sicherheits-Header und Adressen mit Schrägstrich am Ende |
-
-| `zufallsthema/` | Seite für die Serie "1 Minute reden", erreichbar unter `/zufallsthema/` |
+| `alltagswissen/` | Serie "Alltagswissen in 1 Minute", erreichbar unter `/alltagswissen/` |
 
 Neue Unterseite: Ordner anlegen, darin eine `index.html`. Der Ordner `beispiel/` ist dann unter `/beispiel/` erreichbar.
 Pfade in Unterseiten relativ schreiben, also `../assets/site.css`.
 
-## 1 Minute reden: Themen ergänzen
+## Alltagswissen: Begriffe ergänzen
 
-Alle Themen stehen in `zufallsthema/themen.md`. Neues Thema: unter einer passenden Überschrift (beginnt mit `##`) eine Zeile einfügen:
+Alle Begriffe stehen in `alltagswissen/terms.json`. Neuer Begriff: eine Zeile in dieser Form einfügen, mit Komma zwischen den Einträgen:
 
+```json
+{"begriff": "Kartellamt", "kategorie": "Geld & Wirtschaft", "leitfrage": "Wann darf der Staat eine Übernahme verbieten?"}
 ```
-Titel | Kategorie | Such-Hinweis für die Recherche
-```
 
-- Kategorie und Such-Hinweis sind freiwillig. Fehlt die Kategorie, gilt die Überschrift darüber.
-- Eine neue Kategorie taucht automatisch im Filter auf der Seite auf.
-- `(?)` im Titel markiert eine Anekdote, die du in der Recherche prüfen willst. Die Seite zeigt dann "Anekdote prüfen" an.
-- Speichern, committen, pushen. Nach dem nächsten Deploy ist das Thema drin.
-- Ein Thema wird über seinen Titel wiedererkannt. Titel bereits gezogener Themen also nicht mehr ändern, sonst gilt es als neu.
+- Eine neue Kategorie taucht automatisch im Filter auf.
+- Anführungszeichen im Text als `\"` schreiben.
+- Ein Begriff wird über seinen Namen wiedererkannt. Namen erledigter Begriffe nicht ändern, sonst gelten sie als neu.
+- Speichern, committen, pushen. Nach dem nächsten Deploy ist der Begriff drin.
 
-Schnell ein Thema nur für dich: auf der Seite unter Einstellungen bei "Eigene Themen" im selben Format eintragen. Das bleibt nur in deinem Browser.
+Auf der Seite: Leertaste startet bzw. pausiert, N zieht neu (nicht während des Sprechens).
+"Begriff erledigt" zählt die Folge hoch. Stand und Folgen-Nummer liegen nur im Browser, also immer auf demselben Gerät drehen.
 
-Auf der Seite: Leertaste zieht ein Thema bzw. startet und pausiert den Timer, N startet die nächste Folge.
+Testen mit kurzen Timern: `/alltagswissen/?debug=1` (speichert getrennt vom echten Stand).
+
+Die frühere Seite "1 Minute reden" liegt noch im Branch `zufallsthema`. Ihr alter Link leitet auf `/alltagswissen/` weiter.
 
 ## Lokal ansehen
 

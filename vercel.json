@@ -1,5 +1,8 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/zufallsthema/:path*", "destination": "/alltagswissen/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

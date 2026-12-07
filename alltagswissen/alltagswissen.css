@@ -1,4 +1,4 @@
-/* 1 Minute reden: Seiten-Styles. Basis (Farben, Schriften, Buttons) kommt aus ../assets/site.css */
+/* Alltagswissen in 1 Minute: Seiten-Styles. Basis (Farben, Schriften, Buttons) kommt aus ../assets/site.css */
 
 /* Wärmerer Hintergrund, solange gesprochen wird */
 .atmosphere::before {
@@ -18,6 +18,8 @@ body.is-sprechen .atmosphere::before {
 
 .stage {
   width: min(760px, 100%);
+  flex: 1;
+  justify-content: center;
   margin-top: clamp(0.9rem, 3vh, 2.5rem);
   display: flex;
   flex-direction: column;
@@ -29,6 +31,8 @@ body.is-sprechen .atmosphere::before {
 
 /* Kopfzeile der Bühne: Folge und Filter */
 .topbar {
+  position: relative;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -58,11 +62,6 @@ body.is-sprechen .atmosphere::before {
   letter-spacing: -0.02em;
   color: var(--accent-bright);
   font-variant-numeric: tabular-nums;
-}
-
-.filter {
-  position: relative;
-  z-index: 6;
 }
 
 .filter-trigger {
@@ -116,12 +115,6 @@ body.is-sprechen .atmosphere::before {
 
 .filter-count:empty {
   display: none;
-}
-
-.btn.icon.small {
-  width: 2.6rem;
-  min-height: 2.6rem;
-  height: 2.6rem;
 }
 
 .filter-trigger .caret {
@@ -198,65 +191,6 @@ body.is-sprechen .atmosphere::before {
   font-variant-numeric: tabular-nums;
 }
 
-.filter-menu .toggle {
-  margin-top: 0.6rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgba(244, 232, 214, 0.1);
-}
-
-/* Schalter (Checkbox im Look eines Toggles) */
-.toggle {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.95rem;
-  line-height: 1.35;
-  cursor: pointer;
-}
-
-.toggle input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.toggle-track {
-  position: relative;
-  flex-shrink: 0;
-  width: 2.4rem;
-  height: 1.4rem;
-  border-radius: 999px;
-  background: rgba(244, 232, 214, 0.14);
-  transition: background 0.2s;
-}
-
-.toggle-track::after {
-  content: "";
-  position: absolute;
-  top: 0.2rem;
-  left: 0.2rem;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--ink);
-  transition: transform 0.25s var(--ease-out);
-}
-
-.toggle input:checked + .toggle-track {
-  background: var(--accent);
-}
-
-.toggle input:checked + .toggle-track::after {
-  transform: translateX(1rem);
-}
-
-.toggle input:focus-visible + .toggle-track {
-  outline: 2px solid var(--accent-bright);
-  outline-offset: 2px;
-}
-
 /* Das gezogene Thema */
 .reel {
   width: 100%;
@@ -280,25 +214,19 @@ body.is-sprechen .atmosphere::before {
 
 .reel-title {
   margin: 0;
-  max-width: 17ch;
+  width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, min(8.5vw, 10vh), 5.2rem);
+  font-size: clamp(3rem, min(13vw, 12vh), 7rem);
   font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1.02;
   text-wrap: balance;
-  overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
 }
 
-.reel-title.is-long {
-  max-width: 20ch;
-  font-size: clamp(2.15rem, min(6.6vw, 7.6vh), 4.1rem);
-}
-
-.reel-title.is-xlong {
-  max-width: 22ch;
-  font-size: clamp(1.85rem, min(5.4vw, 6.4vh), 3.3rem);
+.reel-title:empty,
+.reel-eyebrow:empty {
+  display: none;
 }
 
 .reel-title.is-placeholder {
@@ -328,11 +256,6 @@ body.is-sprechen .atmosphere::before {
   margin-top: 0.3rem;
 }
 
-.reel-meta[hidden],
-.reel-hint[hidden] {
-  display: none;
-}
-
 .tag {
   display: inline-flex;
   align-items: center;
@@ -343,12 +266,6 @@ body.is-sprechen .atmosphere::before {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
-}
-
-.tag-check {
-  background: rgba(244, 232, 214, 0.05);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--muted);
 }
 
 .reel-hint {
@@ -364,7 +281,17 @@ body.is-sprechen .atmosphere::before {
   color: var(--ink);
 }
 
+.reel-question {
+  margin: 0.4rem 0 0;
+  max-width: 26ch;
+  font-size: clamp(1.4rem, min(6vw, 3.6vh), 2.2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
 .reel-meta:not([hidden]),
+.reel-question:not([hidden]),
 .reel-hint:not([hidden]) {
   animation: rise 0.5s var(--ease-out) 0.15s both;
 }
@@ -383,41 +310,9 @@ body.is-sprechen .atmosphere::before {
   font-size: 1.08rem;
 }
 
-.btn.draw .icon-lock,
-.btn.draw.is-locked .icon-draw {
-  display: none;
-}
-
-.btn.draw.is-locked .icon-lock {
-  display: block;
-}
-
-#prompt .label-kurz,
-#prompt .label-fertig,
-#prompt.is-done .label-lang {
-  display: none;
-}
-
-#prompt.is-done .label-fertig {
-  display: inline;
-}
-
-.prompt-fallback {
-  width: min(560px, 100%);
-  text-align: left;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.prompt-fallback textarea {
-  display: block;
-  width: 100%;
-  margin-top: 0.4rem;
-}
-
 /* Timer */
 .timer {
-  width: min(620px, 100%);
+  width: min(760px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -437,61 +332,6 @@ body.is-sprechen .atmosphere::before {
 .timer[data-phase="sprechen"] {
   background: rgba(30, 22, 17, 0.6);
   box-shadow: inset 0 0 0 1px rgba(196, 122, 74, 0.55), 0 0 60px rgba(196, 122, 74, 0.12);
-}
-
-.phases {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.phase-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--line);
-  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
-}
-
-.phase-chip svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.phase-link {
-  width: clamp(1rem, 4vw, 2.2rem);
-  height: 1px;
-  background: var(--line);
-}
-
-.timer[data-phase="recherche"] [data-chip="recherche"] {
-  color: #0f1a1d;
-  background: var(--research);
-  box-shadow: none;
-}
-
-.timer[data-phase="sprechen"] [data-chip="sprechen"] {
-  color: var(--on-accent);
-  background: var(--accent-bright);
-  box-shadow: none;
-}
-
-.timer[data-phase="sprechen"] [data-chip="recherche"],
-.timer[data-phase="fertig"] .phase-chip {
-  color: rgba(244, 232, 214, 0.5);
-  text-decoration: line-through;
-  text-decoration-thickness: 1px;
 }
 
 .timer-status {
@@ -527,10 +367,11 @@ body.is-sprechen .atmosphere::before {
   display: flex;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: clamp(4.5rem, min(23vw, 15vh), 9rem);
+  font-size: clamp(5rem, min(27vw, 24vh), 13rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 0.95;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   transition: color 0.4s ease;
 }
@@ -609,10 +450,6 @@ body.is-sprechen .atmosphere::before {
   display: block;
 }
 
-#ueberspringen[hidden] {
-  display: none;
-}
-
 .shortcuts {
   margin: 0.2rem 0 0;
   display: flex;
@@ -671,10 +508,6 @@ kbd {
   text-align: left;
 }
 
-.panel-head {
-  margin-bottom: 1rem;
-}
-
 .panel-title {
   margin: 0;
   font-family: var(--font-display);
@@ -683,54 +516,11 @@ kbd {
   letter-spacing: -0.03em;
 }
 
-.panel-blurb,
-.panel-hint {
+.panel-blurb {
   margin: 0.35rem 0 0;
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--muted);
-}
-
-.panel-section {
-  padding: 1rem 0;
-  border-top: 1px solid rgba(244, 232, 214, 0.1);
-}
-
-.panel-section .btn {
-  margin-top: 0.75rem;
-}
-
-textarea {
-  width: 100%;
-  margin-top: 0.6rem;
-  padding: 0.75rem 0.85rem;
-  border: none;
-  border-radius: 0.8rem;
-  background: rgba(244, 232, 214, 0.04);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  line-height: 1.5;
-  resize: vertical;
-}
-
-textarea::placeholder {
-  color: rgba(244, 232, 214, 0.35);
-}
-
-textarea:focus {
-  outline: none;
-  box-shadow: inset 0 0 0 1px rgba(196, 122, 74, 0.8);
-}
-
-.btn.danger {
-  color: #f0a58a;
-  box-shadow: inset 0 0 0 1px rgba(240, 165, 138, 0.35);
-}
-
-.btn.danger:not(:disabled):hover {
-  color: #ffc0a8;
-  box-shadow: inset 0 0 0 1px rgba(240, 165, 138, 0.7);
 }
 
 .btn.danger-solid {
@@ -742,35 +532,11 @@ textarea:focus {
   background: #e67b5c;
 }
 
-.confirm {
-  margin-top: 0.75rem;
-  padding: 0.9rem;
-  border-radius: 0.9rem;
-  background: rgba(217, 105, 74, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(217, 105, 74, 0.4);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.confirm p {
-  margin: 0;
-}
-
 .confirm-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.panel-warn {
-  margin-bottom: 0.75rem;
-  color: #f0a58a;
-}
-
-.panel-foot {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 0.5rem;
+  margin-top: 1.1rem;
 }
 
 /* Kurze Rückmeldung unten */
@@ -797,6 +563,226 @@ textarea:focus {
   transform: translate(-50%, 0);
 }
 
+/* ---------- Alltagswissen: die einzelnen Screens ---------- */
+
+/* Startscreen: Serientitel und Folge ganz groß */
+body[data-screen="start"] .brand-mark {
+  max-width: 11ch;
+  margin-inline: auto;
+  font-size: clamp(3rem, min(13vw, 12vh), 6.5rem);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+body[data-screen="start"] .brand-line {
+  margin-top: 0.9rem;
+}
+
+body[data-screen="start"] .episode {
+  font-size: 1.35rem;
+}
+
+body[data-screen="start"] .episode span {
+  font-size: 1.9rem;
+}
+
+body[data-screen="start"] .reel {
+  min-height: 0;
+}
+
+body[data-screen="start"] .reel-title.is-placeholder {
+  font-size: clamp(1.8rem, 7vw, 2.8rem);
+}
+
+body[data-screen="start"] .stage {
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  gap: clamp(1.2rem, 4vh, 2.2rem);
+}
+
+body[data-screen="start"] .brand {
+  margin-top: auto;
+}
+
+body:not([data-screen="start"]) .brand-line,
+body:not([data-screen="start"]) .site-foot {
+  display: none;
+}
+
+body:not([data-screen="start"]) .brand-mark {
+  font-size: clamp(1.15rem, 4.5vw, 1.6rem);
+  color: var(--muted);
+}
+
+.actions .btn.draw {
+  min-height: 4.2rem;
+  padding-inline: 2.6rem;
+  font-size: 1.35rem;
+}
+
+.actions .btn.secondary {
+  min-height: 3.4rem;
+}
+
+/* Während der Timer läuft, tritt der Begriff etwas zurück */
+body[data-screen="recherche"] .reel,
+body[data-screen="sprechen"] .reel,
+body[data-screen="fertig"] .reel {
+  min-height: 0;
+}
+
+body[data-screen="recherche"] .reel-eyebrow,
+body[data-screen="sprechen"] .reel-eyebrow,
+body[data-screen="fertig"] .reel-eyebrow,
+body:not([data-screen="start"]):not([data-screen="begriff"]) .shortcuts {
+  display: none;
+}
+
+body[data-screen="recherche"] .reel-title,
+body[data-screen="sprechen"] .reel-title,
+body[data-screen="fertig"] .reel-title {
+  font-size: clamp(2.1rem, min(9vw, 6.5vh), 4rem);
+}
+
+body[data-screen="recherche"] .reel-question {
+  font-size: clamp(1.1rem, min(4.6vw, 2.6vh), 1.5rem);
+  color: var(--muted);
+}
+
+.no-ai {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(111, 195, 216, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(111, 195, 216, 0.5);
+  font-size: clamp(1.05rem, 4.4vw, 1.35rem);
+  font-weight: 650;
+}
+
+.no-ai svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.timer-actions .btn {
+  min-height: 3.4rem;
+  font-size: 1.08rem;
+}
+
+/* Recherche: letzte Minute */
+.timer.is-knapp[data-phase="recherche"] {
+  background: rgba(42, 31, 14, 0.7);
+  box-shadow: inset 0 0 0 2px #f0b545;
+}
+
+.timer.is-knapp[data-phase][data-state] .timer-status,
+.timer.is-knapp[data-state] .timer-digits {
+  color: #f0b545;
+}
+
+.timer.is-knapp .timer-bar span {
+  background: #f0b545;
+}
+
+/* Sprechen: Ziffern so groß wie möglich */
+.timer[data-phase="sprechen"] .timer-digits {
+  font-size: clamp(7rem, min(37vw, 33vh), 19rem);
+}
+
+.timer[data-phase="fertig"] .timer-digits {
+  font-size: clamp(5rem, min(30vw, 26vh), 15rem);
+}
+
+/* Letzte 10 Sekunden */
+.timer.is-rot[data-phase="sprechen"] {
+  background: rgba(48, 14, 12, 0.7);
+  box-shadow: inset 0 0 0 2px #ff5a47, 0 0 80px rgba(255, 90, 71, 0.28);
+}
+
+.timer.is-rot[data-phase="sprechen"] .timer-digits {
+  color: #ff5a47;
+}
+
+.timer.is-rot[data-phase="sprechen"][data-state="laeuft"] .timer-digits {
+  animation: pulse-rot 1s ease-in-out infinite;
+}
+
+.timer.is-rot[data-phase="sprechen"] .timer-status {
+  color: #ff5a47;
+  background: transparent;
+}
+
+.timer.is-rot .timer-bar span {
+  background: #ff5a47;
+}
+
+body.is-rot .atmosphere::before {
+  background: radial-gradient(90% 70% at 50% 55%, rgba(255, 70, 50, 0.3), transparent 70%);
+}
+
+/* Erledigt-Übersicht */
+.progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.link-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0.5rem 0.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--ink);
+}
+
+.link-btn:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+.debug-badge {
+  position: fixed;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #f0b545;
+  color: #1a1612;
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+@keyframes pulse-rot {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.06);
+  }
+}
+
 /* Handy */
 @media (max-width: 560px) {
   .topbar {
@@ -816,34 +802,26 @@ textarea:focus {
     width: 100%;
   }
 
-  .actions .btn.draw {
+  .actions .btn {
     flex: 1 1 100%;
   }
 
-  .actions .btn.secondary,
-  .actions #prompt {
-    flex: 1 1 0;
-    min-width: 0;
-    padding-inline: 0.9rem;
-    font-size: 0.95rem;
+  .timer {
+    padding-inline: 0.5rem;
   }
 
-  #prompt .label-lang {
-    display: none;
-  }
-
-  #prompt:not(.is-done) .label-kurz {
-    display: inline;
+  .timer-actions {
+    width: 100%;
   }
 
   .timer-actions .btn {
     min-width: 0;
-    flex: 1 1 auto;
+    flex: 1 1 40%;
   }
 
-  .phase-chip {
-    padding: 0.34rem 0.65rem;
-    font-size: 0.8rem;
+  #erledigt,
+  #bereit {
+    flex-basis: 100%;
   }
 
   .shortcuts {
