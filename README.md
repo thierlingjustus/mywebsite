@@ -11,7 +11,8 @@ Persönliche Website von Justus Thierling. Reines HTML, CSS und JavaScript: kein
 | `assets/fonts/` | Schriften Fraunces und Outfit, selbst gehostet (SIL Open Font License) |
 | `assets/favicon.svg` | Icon im Browser-Tab |
 | `vercel.json` | Sicherheits-Header und Adressen mit Schrägstrich am Ende |
-| `alltagswissen/` | Serie "Alltagswissen in 1 Minute", erreichbar unter `/alltagswissen/` |
+| `zufallsthema/` | "Red mal über …": Begriff ziehen, 5 Minuten überlegen, 1 Minute reden |
+| `alltagswissen/` | Serie "Alltagswissen in 1 Minute", erreichbar unter `/alltagswissen/` | (nicht mehr auf der Startseite verlinkt)
 
 Neue Unterseite: Ordner anlegen, darin eine `index.html`. Der Ordner `beispiel/` ist dann unter `/beispiel/` erreichbar.
 Pfade in Unterseiten relativ schreiben, also `../assets/site.css`.
@@ -34,7 +35,11 @@ Auf der Seite: Leertaste startet bzw. pausiert, N zieht neu (nicht während des 
 
 Testen mit kurzen Timern: `/alltagswissen/?debug=1` (speichert getrennt vom echten Stand).
 
-Die frühere Seite "1 Minute reden" liegt noch im Branch `zufallsthema`. Ihr alter Link leitet auf `/alltagswissen/` weiter.
+## Red mal über …: Begriffe ergänzen
+
+In `zufallsthema/begriffe.js` eine Zeile unter `leicht` oder `schwer` dazuschreiben. Die Seite läuft auch per Doppelklick auf `zufallsthema/index.html`. Mit `?test` am Ende der Adresse laufen die Timer nur ein paar Sekunden.
+
+Die frühere Seite "1 Minute reden" liegt noch im Branch `zufallsthema`.
 
 ## Lokal ansehen
 
