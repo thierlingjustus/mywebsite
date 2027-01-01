@@ -1,0 +1,207 @@
+// Ein Begriff pro Zeile. Zeile dazuschreiben = neuer Begriff. Kein Begriff doppelt.
+const BEGRIFFE = {
+  leicht: `
+Frühstück
+Mein erstes Handy
+Klassenfahrt
+Döner
+Hunde
+Katzen
+Urlaub am Meer
+Sommerferien
+Schlafen
+Kaffee
+Kochen
+Nudeln
+Schokolade
+Eis
+Pommes
+Omas Küche
+Geburtstage
+Weihnachten
+Silvester
+Geschenke
+Sport
+Fußball
+Laufen gehen
+Schwimmbad
+Fitnessstudio
+Muskelkater
+Fahrrad
+Führerschein
+Roadtrip
+Deutsche Bahn
+Flughafen
+Zelten
+Heimweh
+Kindheit
+Schule
+Lieblingslehrer
+Hausaufgaben
+Sportunterricht
+Mathe
+Klausuren
+Uni
+Mensa
+WG-Leben
+Umziehen
+Aufräumen
+Einkaufen
+Supermarkt
+Flohmarkt
+Lieblingspulli
+Sneaker
+Friseur
+Musik
+Konzerte
+Ohrwurm
+Karaoke
+Tanzen
+Partys
+Kater am Morgen
+Kino
+Serien
+Videospiele
+Brettspiele
+Bücher
+TikTok
+WhatsApp-Gruppen
+Sprachnachrichten
+Selfies
+Wecker
+Montag
+Sonntag
+Regen
+Schnee
+Hitze
+Sonnenbrand
+Mücken
+Spinnen
+Zahnarzt
+Erkältung
+Nachbarn
+Geschwister
+Eltern
+Beste Freunde
+Erstes Date
+Liebeskummer
+Komplimente
+Peinliche Momente
+Ausreden
+Zuspätkommen
+Streit
+Lügen
+Träume
+Angst im Dunkeln
+Glück
+Erster Job
+Taschengeld
+Lottogewinn
+Superkräfte
+Zeitreisen
+Einsame Insel
+Aliens
+`,
+  schwer: `
+Büroklammer
+Raufasertapete
+Tacker
+Wattestäbchen
+Kreisverkehr
+Gullideckel
+Bordstein
+Parkscheibe
+Leitplanke
+Verkehrsinsel
+Warteschlange
+Wartezimmer
+Aufzug
+Rolltreppe
+Türklinke
+Türstopper
+Fußmatte
+Kleiderbügel
+Wäscheklammer
+Einzelne Socke
+Knopf
+Reißverschluss
+Schnürsenkel
+Gummiband
+Klebeband
+Luftpolsterfolie
+Karton
+Zahnstocher
+Strohhalm
+Teelöffel
+Eierbecher
+Untertasse
+Topfdeckel
+Schwamm
+Spülmaschinentab
+Staub
+Heizkörper
+Steckdose
+Verlängerungskabel
+Glühbirne
+Schraube
+Dübel
+Wasserwaage
+Zollstock
+Gartenzaun
+Kieselstein
+Moos
+Laubbläser
+Schnecke
+Taube
+Nebel
+Schatten
+Echo
+Stille
+Leere
+Langeweile
+Zufall
+Ecke
+Kreis
+Die Zahl Sieben
+Komma
+Fußnote
+Alphabet
+Beige
+Grau
+Durchschnitt
+Mitte
+Rückseite
+Pause
+Dienstag
+Halb vier
+Gestern
+Ewigkeit
+Gleichgewicht
+Geduld
+Ordnung
+Gewohnheit
+Nostalgie
+Neid
+Scham
+Stolz
+Mut
+Verzeihen
+Vertrauen
+Freiheit
+Gerechtigkeit
+Wahrheit
+Perfektion
+Schicksal
+Bedienungsanleitung
+Kleingedrucktes
+Formular
+Kassenbon
+Pfandflasche
+Briefmarke
+Stempel
+Kugelschreiber
+Locher
+Quittung
+Nichts
+`,
+};

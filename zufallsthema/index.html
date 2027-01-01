@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Red mal über …</title>
+    <meta name="description" content="Begriff ziehen, 5 Minuten überlegen, 1 Minute frei darüber reden." />
+    <meta name="theme-color" content="#ffd02e" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="zufallsthema.css" />
+    <script src="begriffe.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body data-farbe="leicht">
+    <div class="pegel" aria-hidden="true"></div>
+
+    <header>
+      <div class="wahl" role="group" aria-label="Wie schwer?">
+        <button type="button" data-stufe="leicht">Leicht</button>
+        <button type="button" data-stufe="schwer">Schwer</button>
+        <button type="button" data-stufe="gemischt">Gemischt</button>
+      </div>
+    </header>
+
+    <main>
+      <h1 id="zeile">Red mal über</h1>
+      <p id="wort">irgendwas</p>
+      <p id="zeit" role="timer" hidden></p>
+      <p id="ansage" class="unsichtbar" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <div class="knoepfe">
+        <button type="button" id="haupt">Begriff ziehen</button>
+        <button type="button" id="neben" hidden></button>
+      </div>
+      <button type="button" id="liste-auf">Alle Begriffe</button>
+    </footer>
+
+    <dialog id="liste" aria-labelledby="liste-titel">
+      <div class="liste-kopf">
+        <h2 id="liste-titel">Alle Begriffe</h2>
+        <button type="button" id="liste-zu">Schließen</button>
+      </div>
+      <p>Durchgestrichen heißt: hattest du schon. Tipp auf einen Begriff, um ihn zu nehmen.</p>
+      <h3>Leicht</h3>
+      <ul id="liste-leicht"></ul>
+      <h3>Schwer</h3>
+      <ul id="liste-schwer"></ul>
+      <button type="button" id="leeren">Striche löschen</button>
+    </dialog>
+  </body>
+</html>

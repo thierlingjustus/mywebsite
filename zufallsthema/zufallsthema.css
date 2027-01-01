@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "Outfit";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/outfit-latin-wght.woff2") format("woff2");
+}
+
+/* Die Farbe sagt, wie schwer der Begriff ist. Man sieht es auch im Video sofort. */
+body { --grund: #ffd02e; --pegel: #ffb800; --tinte: #15120a; --auf-tinte: #ffd02e; }
+body[data-farbe="schwer"] { --grund: #2636d9; --pegel: #1624a8; --tinte: #ffffff; --auf-tinte: #1a28b8; }
+body[data-farbe="gemischt"] { --grund: #ff7f5c; --pegel: #f5623a; --tinte: #1c0d08; --auf-tinte: #ff9a7d; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: max(20px, env(safe-area-inset-top)) clamp(20px, 5vw, 64px) max(20px, env(safe-area-inset-bottom));
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: "Outfit", "Avenir Next", system-ui, sans-serif;
+  transition: background-color 0.25s;
+}
+
+/* Läuft die Zeit, sinkt der Pegel im Hintergrund von oben nach unten. */
+.pegel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--pegel);
+  transform-origin: bottom;
+  transform: scaleY(var(--rest, 0));
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+
+.wahl { display: flex; gap: 4px; margin-left: -14px; }
+.wahl button { min-height: 44px; padding: 0 14px; border-radius: 22px; font-size: 1.05rem; font-weight: 500; }
+.wahl button[aria-pressed="true"] { background: var(--tinte); color: var(--auf-tinte); font-weight: 700; }
+body[data-phase="denken"] .wahl, body[data-phase="reden"] .wahl { visibility: hidden; }
+
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 32px 0; min-width: 0; }
+h1 { margin: 0; font-size: clamp(1.4rem, 4vw, 2.4rem); font-weight: 500; }
+#wort {
+  margin: 0.05em 0 0 -0.04em;
+  font-size: clamp(4rem, 17vw, 15rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+#zeit {
+  margin: 0.25em 0 0;
+  font-size: clamp(3.5rem, 13vw, 9rem);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+#haupt, #neben { min-height: 60px; padding: 0 30px; border-radius: 30px; font-size: 1.2rem; font-weight: 700; }
+#haupt { background: var(--tinte); color: var(--auf-tinte); }
+#neben { box-shadow: inset 0 0 0 2px var(--tinte); }
+#haupt:active, #neben:active { transform: scale(0.97); }
+#liste-auf { min-height: 44px; padding: 0; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+body[data-phase="denken"] #liste-auf, body[data-phase="reden"] #liste-auf { display: none; }
+
+dialog {
+  width: min(900px, 100%);
+  max-height: 90svh;
+  margin: auto;
+  padding: 24px clamp(20px, 4vw, 40px) 32px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #15120a;
+  --tinte: #15120a;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.liste-kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+dialog h2 { margin: 0; font-size: 1.7rem; }
+dialog h3 { margin: 28px 0 8px; font-size: 1.15rem; }
+dialog p { margin: 8px 0 0; line-height: 1.5; }
+dialog ul { list-style: none; margin: 0; padding: 0; columns: 3 180px; }
+dialog li { break-inside: avoid; }
+dialog li button { padding: 8px 0; text-align: left; }
+dialog li button:hover { text-decoration: underline; }
+dialog li .weg { text-decoration: line-through; color: #6b675e; }
+#liste-zu, #leeren { min-height: 44px; padding: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+#leeren { margin-top: 24px; }
+
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 560px) {
+  .knoepfe { width: 100%; }
+  #haupt, #neben { flex: 1 1 auto; padding: 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
